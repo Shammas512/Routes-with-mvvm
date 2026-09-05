@@ -1,21 +1,48 @@
-import 'package:code_x/routes/routes_name.dart';
+
+import 'package:code_x/localization/utils/app_fonts.dart';
+import 'package:code_x/localization/utils/app_images.dart';
+import 'package:code_x/working/repositries/login_viewmodel.dart';
+import 'package:code_x/working/res/round.dart';
 import 'package:flutter/material.dart';
-import 'package:get/instance_manager.dart';
-import 'package:get/route_manager.dart';
+import 'package:get/get.dart';
 
 class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+  
+  LoginViewmodel cont = LoginViewmodel();
+  SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("HelloWorld"),
+        title: Text(
+          "email_hint".tr,
+          style: TextStyle(fontFamily: AppFonts.myFont),
+        ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Get.toNamed(RoutesName.loginScreen);
-        },
+      body: Column(
+        children: [
+          Image(image: AssetImage(AppImages.animeimg), height: 300, width: 300),
+          SizedBox(height: 30),
+          TextFormField(
+            controller: cont.emailcontroller,
+            focusNode: cont.emailFocus,
+          ),
+          TextFormField(
+            controller: cont.passwordcontroller,
+            focusNode: cont.passwordfocus,
+          ),
+          Obx(() {
+            return
+            Roundbtn(
+              isloading: cont.isLoading.value,
+              btnText: "Login",
+              ontap: () {
+                cont.loginapi();
+              },
+            );
+          }),
+        ],
       ),
     );
   }
